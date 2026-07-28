@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeevanandam M | Instrumentation &amp; Automation Engineer Portfolio</title>
+  <meta name="description" content="Professional portfolio of Jeevanandam M, Electronics and Instrumentation Engineer. EIE graduate from SRM Valliammai Engineering College, specializing in Industrial Automation, IoT, and Process Control.">
+  
+  <!-- Google Fonts: Outfit (Display) and Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom tailwind config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#09090b',
+              blue: '#0284c7', // Sky Blue
+              deepBlue: '#1e40af', // Deep/Royal Blue
+              accentBlue: '#3b82f6',
+              bgLight: '#fafafa'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+            'pulse-arrow': 'pulseArrow 2s infinite',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom styles -->
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(0.5deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.08); }
+    }
+    @keyframes pulseArrow {
+      0%, 100% { opacity: 0.4; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(4px); }
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fafafa;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e4e4e7;
+      border-radius: 9999px;
+      border: 2px solid #fafafa;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+    
+    /* Backdrop Grid Pattern (Light) */
+    .bg-grid {
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    }
+    
+    /* Active navigation indicator line */
+    .nav-link-active {
+      color: #0284c7;
+      font-weight: 600;
+    }
+    .nav-link-active::after {
+      transform: scaleX(1);
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #0284c7;
+      transform-origin: bottom right;
+      transition: transform 0.3s ease-out;
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* Scroll Reveal Initial State */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(1px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800 font-sans antialiased overflow-x-hidden selection:bg-blue-100 selection:text-blue-800">
+
+  <!-- Ambient Background Glows (Light Mode) -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <!-- Glow 1 (Hero) -->
+    <div class="absolute -top-[10%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-blue-100/40 blur-[130px] animate-pulse-glow"></div>
+    <!-- Glow 2 (Projects) -->
+    <div class="absolute top-[35%] right-[-10%] w-[60vw] h-[60vw] rounded-full bg-indigo-50/50 blur-[150px] animate-pulse-glow" style="animation-delay: -2s;"></div>
+    <!-- Glow 3 (Skills & Certs) -->
+    <div class="absolute bottom-[20%] left-[-20%] w-[50vw] h-[50vw] rounded-full bg-blue-100/30 blur-[130px] animate-pulse-glow" style="animation-delay: -1s;"></div>
+    <!-- Overlay Grid Pattern -->
+    <div class="absolute inset-0 bg-grid opacity-90"></div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 z-50 transition-all duration-75" style="width: 0%"></div>
+
+  <!-- Header / Navigation -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-zinc-200/50 bg-white/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between transition-all duration-300" id="header-container">
+      <a href="#hero" class="flex items-center gap-2 group">
+        <span class="text-xl font-display font-extrabold tracking-tight text-zinc-950 group-hover:text-blue-600 transition duration-300">JEEVANANDAM M</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping"></span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link relative text-sm font-medium text-zinc-500 hover:text-zinc-900 transition">About</a>
+        <a href="#experience" class="nav-link relative text-sm font-medium text-zinc-500 hover:text-zinc-900 transition">Experience</a>
+        <a href="#projects" class="nav-link relative text-sm font-medium text-zinc-500 hover:text-zinc-900 transition">Projects</a>
+        <a href="#skills" class="nav-link relative text-sm font-medium text-zinc-500 hover:text-zinc-900 transition">Skills</a>
+        <a href="#education" class="nav-link relative text-sm font-medium text-zinc-500 hover:text-zinc-900 transition">Education</a>
+        <a href="#contact" class="px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-900 hover:bg-blue-600 text-white shadow-md hover:shadow-lg hover:shadow-blue-500/10 transition duration-300">Get In Touch</a>
+      </nav>
+
+      <!-- Mobile Nav Toggle -->
+      <button id="menu-btn" class="md:hidden p-2 text-zinc-500 hover:text-zinc-800 focus:outline-none" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path id="menu-icon-hamburger" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Menu Panel -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-zinc-200/50 bg-white/95 backdrop-blur-xl px-6 py-6 flex flex-col gap-4">
+      <a href="#about" class="mobile-nav-link text-base font-semibold text-zinc-600 hover:text-blue-600 transition">About</a>
+      <a href="#experience" class="mobile-nav-link text-base font-semibold text-zinc-600 hover:text-blue-600 transition">Experience</a>
+      <a href="#projects" class="mobile-nav-link text-base font-semibold text-zinc-600 hover:text-blue-600 transition">Projects</a>
+      <a href="#skills" class="mobile-nav-link text-base font-semibold text-zinc-600 hover:text-blue-600 transition">Skills</a>
+      <a href="#education" class="mobile-nav-link text-base font-semibold text-zinc-600 hover:text-blue-600 transition">Education</a>
+      <a href="#contact" class="mobile-nav-link text-base font-semibold text-blue-600 hover:text-blue-700 transition">Get In Touch</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative z-10 min-h-screen flex items-center justify-center pt-24 pb-12 px-6">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      
+      <!-- Text Info (Left) -->
+      <div class="lg:col-span-7 flex flex-col justify-center text-left space-y-6 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-600 w-fit text-xs font-semibold uppercase tracking-wider shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+          Instrumentation &amp; Control
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-[1.1] text-zinc-950">
+          Hi, I am <span class="bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 bg-clip-text text-transparent">Jeevanandam M</span>
+        </h1>
+        
+        <!-- Dynamic Subtitle (Typing Effect) -->
+        <div class="text-lg md:text-xl font-display font-semibold text-zinc-800 h-8">
+          <span id="typed-text" class="border-r-2 border-blue-600 pr-1"></span>
+        </div>
+        
+        <p class="text-sm md:text-base text-zinc-600 max-w-2xl font-normal leading-relaxed text-balance">
+          Dedicated Electronics and Instrumentation Engineer. Eager to deploy skills in <strong>Process Control, Sensors and Industrial Automation</strong> to create innovative IoT architectures and hardware-integrated control systems.
+        </p>
+
+        <!-- Quick Tags -->
+        <div class="flex flex-wrap gap-2 text-xs font-medium text-zinc-700">
+          <span class="px-2.5 py-1 rounded-md bg-white border border-zinc-200 shadow-sm">Transducers</span>
+          <span class="px-2.5 py-1 rounded-md bg-white border border-zinc-200 shadow-sm">Process Control</span>
+          <span class="px-2.5 py-1 rounded-md bg-white border border-zinc-200 shadow-sm">Industrial Automation</span>
+          <span class="px-2.5 py-1 rounded-md bg-white border border-zinc-200 shadow-sm">IoT Systems</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+          <a href="#contact" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-center text-sm shadow-md hover:shadow-lg hover:shadow-blue-500/10 transition transform hover:-translate-y-0.5">
+            Connect With Me
+          </a>
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-white hover:bg-zinc-50 text-zinc-800 font-semibold text-center text-sm border border-zinc-200 shadow-sm hover:shadow-md transition transform hover:-translate-y-0.5">
+            View Projects
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Image (Right) -->
+      <div class="lg:col-span-5 flex justify-center items-center reveal" style="transition-delay: 200ms;">
+        <div class="relative w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 group">
+          <!-- Background glow ring -->
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400 to-indigo-300 opacity-20 blur-2xl group-hover:opacity-35 transition-opacity duration-500"></div>
+          
+          <!-- Outer border shell with breathing float animation -->
+          <div class="relative w-full h-full p-2.5 rounded-3xl border border-zinc-200 bg-white shadow-xl overflow-hidden animate-float-slow">
+            <!-- Tech Grid Overlay inside frame -->
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-50/20 via-transparent to-transparent pointer-events-none"></div>
+            
+            <!-- User Image -->
+            <img 
+              id="hero-img" 
+              src="https://bczvpvmdetadqvkicqyv.supabase.co/storage/v1/object/public/avatars/5125.png" 
+              alt="Jeevanandam M Profile" 
+              class="w-full h-full object-cover rounded-2xl border border-zinc-100 grayscale-[30%] hover:grayscale-0 transition-all duration-700 ease-in-out scale-100 group-hover:scale-103"
+              onerror="this.onerror=null; this.src='assets/5125.png';"
+            >
+            
+            <!-- Border Glow Lines -->
+            <div class="absolute inset-0 border border-transparent group-hover:border-blue-400/20 rounded-2xl transition duration-500 pointer-events-none"></div>
+          </div>
+          
+          <!-- Ambient badges -->
+          <div class="absolute -top-3 -right-3 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-semibold text-white flex items-center gap-1.5 shadow-lg transform hover:scale-105 transition">
+            <span>SRM Valliammai</span>
+          </div>
+          <div class="absolute -bottom-3 -left-3 px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs font-bold text-blue-600 flex items-center gap-1.5 shadow-lg transform hover:scale-105 transition">
+            <span>CGPA: 7.9</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Objective / About Section -->
+  <section id="about" class="relative z-10 py-24 px-6 border-t border-zinc-200/50">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Header Info (Left) -->
+        <div class="lg:col-span-4 space-y-4 reveal">
+          <div class="text-sm font-semibold text-blue-600 tracking-wider uppercase">Overview</div>
+          <h2 class="text-3xl md:text-4xl font-display font-extrabold text-zinc-950 tracking-tight">Professional Objective</h2>
+          <div class="w-12 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full"></div>
+        </div>
+        
+        <!-- Detailed Content (Right) -->
+        <div class="lg:col-span-8 reveal" style="transition-delay: 150ms;">
+          <div class="p-8 md:p-10 rounded-2xl bg-white border border-zinc-200 shadow-md relative overflow-hidden group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-blue-500/5 blur-2xl"></div>
+            
+            <p class="text-base md:text-lg text-zinc-600 leading-relaxed font-light mb-6 text-justify text-balance">
+              "Passionate and results-driven individual dedicated to delivering excellence and driving innovation in <strong>Instrumentation</strong>, eager to contribute valuable skills and experience to a dynamic team environment and to join a team where I can apply my skills and knowledge to make a meaningful impact and achieve shared goals."
+            </p>
+            
+            <!-- Quick Core Highlights Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 pt-6 border-t border-zinc-150">
+              <div class="flex items-start gap-3">
+                <div class="p-2 rounded-lg bg-blue-50 text-blue-600 mt-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-zinc-950 text-sm">Industrial Automation</h4>
+                  <p class="text-xs text-zinc-500">Process control and monitoring systems.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="p-2 rounded-lg bg-blue-50 text-blue-600 mt-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-zinc-950 text-sm">IoT &amp; Smart Sensors</h4>
+                  <p class="text-xs text-zinc-500">Microcontrollers, IoT nodes and reporting.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="p-2 rounded-lg bg-blue-50 text-blue-600 mt-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-zinc-950 text-sm">Quality Assurance</h4>
+                  <p class="text-xs text-zinc-500">Inspections and operational data analysis.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship / Professional Experience Section -->
+  <section id="experience" class="relative z-10 py-24 px-6 bg-zinc-100/30 border-t border-zinc-200/50">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4 reveal">
+        <div class="text-sm font-semibold text-blue-600 tracking-wider uppercase">Experience</div>
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-zinc-950 tracking-tight">Professional Internship</h2>
+        <div class="w-12 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mx-auto"></div>
+        <p class="text-zinc-500 text-sm">Industrial practice and on-field training in heavy manufacturing operations.</p>
+      </div>
+
+      <!-- Experience Timeline Card -->
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="relative pl-8 md:pl-32 border-l border-zinc-200 py-6 group">
+          <!-- Timeline date (Large screens) -->
+          <div class="hidden md:block absolute left-0 -translate-x-1/2 w-24 text-right pr-6">
+            <span class="text-xs font-bold text-zinc-900 uppercase tracking-wider block">Jun 2024</span>
+            <span class="text-xxs text-zinc-500 block">Trainee</span>
+          </div>
+
+          <!-- Chronology Dot -->
+          <div class="absolute left-0 -translate-x-1/2 top-8 w-4 h-4 rounded-full border-2 border-blue-500 bg-white flex items-center justify-center group-hover:scale-125 transition">
+            <div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+          </div>
+
+          <!-- Content Card -->
+          <div class="p-8 rounded-2xl bg-white border border-zinc-200 shadow-md relative overflow-hidden group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-blue-500/5 blur-2xl"></div>
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
+              <div>
+                <span class="text-xs font-semibold text-blue-600 tracking-wider uppercase block md:hidden mb-1">June 2024</span>
+                <h3 class="text-xl font-bold text-zinc-950 group-hover:text-blue-600 transition duration-300">Trainee, Quality Check &amp; Cluster Ops</h3>
+                <p class="text-sm font-semibold text-zinc-500">Doosan Bobcat India Pvt. Ltd.</p>
+              </div>
+              <div class="text-xs px-3 py-1 rounded-full bg-zinc-100 text-zinc-600 border border-zinc-200 w-fit">
+                Gummidipoondi, India
+              </div>
+            </div>
+
+            <!-- Bullet details -->
+            <ul class="space-y-3.5 text-zinc-600 text-sm leading-relaxed mb-6">
+              <li class="flex items-start gap-3">
+                <span class="text-blue-500 mt-1.5">•</span>
+                <span>Assisted in <strong>cluster operations and quality assurance</strong> performing detailed inspections and process monitoring to secure product accuracy.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-blue-500 mt-1.5">•</span>
+                <span>Supported robotic welding operations and contributed to <strong>data analysis</strong> for continuous improvement initiatives on the shop floor.</span>
+              </li>
+            </ul>
+
+            <!-- Competency Tags -->
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-zinc-100">
+              <span class="px-2.5 py-1 rounded-md bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">Quality Assurance</span>
+              <span class="px-2.5 py-1 rounded-md bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">Process Monitoring</span>
+              <span class="px-2.5 py-1 rounded-md bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">Robotic Welding Ops</span>
+              <span class="px-2.5 py-1 rounded-md bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">Data Analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="relative z-10 py-24 px-6 border-t border-zinc-200/50">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4 reveal">
+        <div class="text-sm font-semibold text-blue-600 tracking-wider uppercase">Innovation</div>
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-zinc-950 tracking-tight">Academic Projects</h2>
+        <div class="w-12 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mx-auto"></div>
+        <p class="text-zinc-500 text-sm">Engineering design, IoT architectures, and validation.</p>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="p-8 md:p-10 rounded-3xl bg-white border border-zinc-200 shadow-md relative overflow-hidden group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+          
+          <div class="absolute -top-32 -right-32 w-64 h-64 rounded-full bg-blue-500/5 blur-[80px]"></div>
+
+          <!-- Title and Info -->
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <div>
+              <span class="text-xs font-semibold text-blue-600 uppercase tracking-widest block mb-1">IoT &amp; Automation Project</span>
+              <h3 class="text-2xl font-bold text-zinc-950 group-hover:text-blue-600 transition duration-300">Smart Drainage System</h3>
+            </div>
+            <div class="text-xs px-3.5 py-1.5 rounded-full bg-zinc-100 text-zinc-600 border border-zinc-200 font-medium">
+              Jan – Apr 2024
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="text-zinc-600 text-sm md:text-base leading-relaxed mb-8">
+            Developed a comprehensive, IoT-based smart drainage monitoring system designed to prevent blockages, alert municipal agencies about harmful gas accumulations, and track manhole placement safety in real-time.
+          </p>
+
+          <!-- Interactive Schematic Flow Visualizer (Accents light up on hover) -->
+          <div class="mb-8 p-6 rounded-2xl bg-zinc-50 border border-zinc-200 relative group-hover:border-zinc-300 transition duration-300">
+            <span class="absolute top-3 right-3 text-xxs font-mono text-zinc-400 tracking-wider">HARDWARE SCHEMATIC</span>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center text-center">
+              
+              <!-- Sensors Box -->
+              <div class="p-4 rounded-xl bg-white border border-zinc-200 flex flex-col gap-2 shadow-sm">
+                <h4 class="text-xs font-bold text-zinc-800 uppercase tracking-wider">Sensor Array</h4>
+                <div class="flex flex-col gap-1 text-xxs font-mono text-zinc-600">
+                  <span class="px-2 py-1 rounded bg-zinc-50 border border-zinc-150">Ultrasonic (Blockage)</span>
+                  <span class="px-2 py-1 rounded bg-zinc-50 border border-zinc-150">Gas Sensor (Leaks)</span>
+                  <span class="px-2 py-1 rounded bg-zinc-50 border border-zinc-150">Accelerometer (Tilt)</span>
+                  <span class="px-2 py-1 rounded bg-zinc-50 border border-zinc-150">Temp (Environment)</span>
+                </div>
+              </div>
+
+              <!-- Controller Box -->
+              <div class="flex flex-col items-center justify-center">
+                <!-- Arrow (MD screen) -->
+                <div class="hidden md:block text-zinc-400 font-mono text-lg animate-pulse-arrow">➔</div>
+                <div class="p-4 rounded-xl bg-blue-50 border border-blue-200/50 w-full flex flex-col items-center shadow-sm">
+                  <span class="text-xxs text-blue-600 font-bold tracking-wider uppercase mb-1">Microcontroller</span>
+                  <h5 class="text-xs font-mono font-bold text-zinc-900">Arduino UNO</h5>
+                  <p class="text-xxs text-zinc-500 mt-1 font-mono">10-Bit ADC Sampling</p>
+                </div>
+                <!-- Arrow (MD screen) -->
+                <div class="hidden md:block text-zinc-400 font-mono text-lg animate-pulse-arrow" style="animation-delay: 1s;">➔</div>
+              </div>
+
+              <!-- Output Box -->
+              <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 flex flex-col gap-2 shadow-sm">
+                <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-wider">Comms &amp; Alerts</h4>
+                <div class="flex flex-col gap-1 text-xxs font-mono text-indigo-950">
+                  <span class="px-2 py-1 rounded bg-white border border-indigo-100 text-blue-600">GSM/WiFi Uplink</span>
+                  <span class="px-2 py-1 rounded bg-white border border-indigo-100 text-indigo-600">GPS location tags</span>
+                  <span class="px-2 py-1 rounded bg-white border border-indigo-100 text-zinc-600">Real-Time Alerts</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Accomplishments list -->
+          <div class="space-y-3.5 mb-8">
+            <h4 class="text-xs font-semibold uppercase text-zinc-500 tracking-wider">Key Outcomes:</h4>
+            <ul class="space-y-2.5 text-zinc-600 text-sm leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Achieved accurate, high-reliability logging and threshold checks for drainage pipe fill capacity and sewer blockages.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Programmed automated text notifications and telemetry maps syncing sensor nodes to a central supervisor portal.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tech badges -->
+          <div class="flex flex-wrap gap-2 pt-6 border-t border-zinc-150">
+            <span class="px-3 py-1 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">Arduino UNO</span>
+            <span class="px-3 py-1 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">Ultrasonic Sensor</span>
+            <span class="px-3 py-1 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">Gas Sensors</span>
+            <span class="px-3 py-1 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">GSM Module</span>
+            <span class="px-3 py-1 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">GPS Tracker</span>
+            <span class="px-3 py-1 rounded-lg bg-zinc-50 border border-zinc-200 text-xs text-zinc-600">C++ Embedded</span>
+          </div>
+
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Skills, Certifications & Achievements Section -->
+  <section id="skills" class="relative z-10 py-24 px-6 bg-zinc-100/30 border-t border-zinc-200/50">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left Side: Interactive Skills Selector -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="space-y-3">
+            <div class="text-sm font-semibold text-blue-600 tracking-wider uppercase">Competencies</div>
+            <h2 class="text-3xl md:text-4xl font-display font-extrabold text-zinc-950 tracking-tight">Skills &amp; Expertise</h2>
+            <div class="w-12 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full"></div>
+            <p class="text-zinc-500 text-sm max-w-md">Click a category below to filter and highlight related skills in the grid.</p>
+          </div>
+
+          <!-- Category Selectors -->
+          <div class="flex flex-col gap-2" id="skill-categories">
+            <button class="category-btn active px-4 py-3 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 font-semibold text-left text-xs uppercase tracking-wider transition flex justify-between items-center shadow-sm" data-category="all">
+              <span>All Competencies</span>
+              <span class="text-xxs px-2 py-0.5 rounded bg-zinc-200 text-zinc-600 font-semibold">14</span>
+            </button>
+            <button class="category-btn px-4 py-3 rounded-xl border border-zinc-250 bg-white text-zinc-600 hover:text-blue-600 hover:border-blue-300 font-semibold text-left text-xs uppercase tracking-wider transition flex justify-between items-center shadow-sm" data-category="instrumentation">
+              <span>Instrumentation &amp; Control</span>
+              <span class="text-xxs px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">4</span>
+            </button>
+            <button class="category-btn px-4 py-3 rounded-xl border border-zinc-250 bg-white text-zinc-600 hover:text-blue-600 hover:border-blue-300 font-semibold text-left text-xs uppercase tracking-wider transition flex justify-between items-center shadow-sm" data-category="tools">
+              <span>Software &amp; Hardware Tools</span>
+              <span class="text-xxs px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">5</span>
+            </button>
+            <button class="category-btn px-4 py-3 rounded-xl border border-zinc-250 bg-white text-zinc-600 hover:text-blue-600 hover:border-blue-300 font-semibold text-left text-xs uppercase tracking-wider transition flex justify-between items-center shadow-sm" data-category="soft">
+              <span>Soft Skills</span>
+              <span class="text-xxs px-2 py-0.5 rounded bg-zinc-100 text-zinc-500">5</span>
+            </button>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="p-6 rounded-2xl bg-white border border-zinc-200 shadow-md space-y-4">
+            <h3 class="text-base font-bold text-zinc-950 flex items-center gap-2">
+              <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"/></svg>
+              Certifications
+            </h3>
+            
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-start justify-between gap-4 shadow-inner">
+                <div>
+                  <h4 class="text-sm font-semibold text-zinc-900">Smart Sensor Technologies</h4>
+                  <p class="text-xs text-zinc-500">For the Automated Industry</p>
+                </div>
+                <span class="text-xxs px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-semibold font-mono">2022</span>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-start justify-between gap-4 shadow-inner">
+                <div>
+                  <h4 class="text-sm font-semibold text-zinc-900">PowerBI</h4>
+                  <p class="text-xs text-zinc-500">Data Analytics &amp; Reporting</p>
+                </div>
+                <span class="text-xxs px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-semibold font-mono">2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Skill Tags Grid & Achievements -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-6 reveal" style="transition-delay: 150ms;">
+          
+          <div class="p-6 md:p-8 rounded-3xl bg-white border border-zinc-200 shadow-md relative overflow-hidden flex-grow">
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-blue-500/5 blur-2xl"></div>
+            
+            <h3 class="text-sm font-semibold uppercase text-zinc-400 tracking-wider mb-6">Skills Grid</h3>
+            
+            <div class="flex flex-wrap gap-2.5" id="skills-list">
+              <!-- Instrumentation -->
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="instrumentation">Transducers</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="instrumentation">Process Control</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="instrumentation">Industrial Automation</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="instrumentation">Industrial Instrumentation</span>
+              
+              <!-- Tools -->
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="tools">PowerBI</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="tools">IoT (Internet of Things)</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="tools">Smart Sensor Tech</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="tools">Arduino UNO</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="tools">Robotic Welding Support</span>
+              
+              <!-- Soft Skills -->
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="soft">Leadership</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="soft">Decision Making</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="soft">Communication Skills</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="soft">Problem Solving</span>
+              <span class="skill-tag px-3.5 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 font-medium hover:border-blue-400 hover:text-blue-600 transition duration-300 cursor-default" data-cat="soft">Adaptability</span>
+            </div>
+          </div>
+
+          <!-- Achievements Card -->
+          <div class="p-6 md:p-8 rounded-3xl bg-white border border-zinc-200 shadow-md space-y-4">
+            <h3 class="text-sm font-semibold uppercase text-zinc-500 tracking-wider">Major Achievements</h3>
+            
+            <div class="space-y-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-sm shadow-sm">🏆</div>
+                <div>
+                  <h4 class="text-sm font-bold text-zinc-950">2nd Place – Interzonal Handball</h4>
+                  <p class="text-xs text-zinc-500">Athletic &amp; Team Excellence (2023)</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-sm shadow-sm">💡</div>
+                <div>
+                  <h4 class="text-sm font-bold text-zinc-950">Core Tech Lead – CSI Club</h4>
+                  <p class="text-xs text-zinc-500">Led coordination of technical campus symposium events (2024)</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-sm shadow-sm">💻</div>
+                <div>
+                  <h4 class="text-sm font-bold text-zinc-950">CodeChef Challenge – Top 25%</h4>
+                  <p class="text-xs text-zinc-500">Demonstrated algorithmic and mathematical logic optimization</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Campus Memberships Section -->
+  <section id="education" class="relative z-10 py-24 px-6 border-t border-zinc-200/50">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4 reveal">
+        <div class="text-sm font-semibold text-blue-600 tracking-wider uppercase">Academics</div>
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-zinc-950 tracking-tight">Education &amp; Credentials</h2>
+        <div class="w-12 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mx-auto"></div>
+        <p class="text-zinc-500 text-sm">Academic profile and extra-curricular involvements.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
+        
+        <!-- Left Box (College & School) -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <!-- College Card -->
+          <div class="p-6 md:p-8 rounded-2xl bg-white border border-zinc-200 shadow-md relative overflow-hidden group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="absolute top-0 right-0 w-24 h-24 rounded-full bg-blue-500/5 blur-xl"></div>
+            
+            <div class="flex justify-between items-start gap-4 mb-4">
+              <div>
+                <span class="text-xxs font-semibold text-blue-600 uppercase tracking-widest block mb-1">Undergraduate Degree</span>
+                <h3 class="text-lg md:text-xl font-bold text-zinc-950">SRM Valliammai Engineering College</h3>
+                <p class="text-sm text-zinc-500 font-medium">B.E. Electronics and Instrumentation Engineering</p>
+              </div>
+              <span class="text-xxs px-2.5 py-1 rounded bg-zinc-100 text-zinc-600 border border-zinc-200 font-mono">2023 - 2026</span>
+            </div>
+            
+            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+              National Highway 45, Potheri, SRM Nagar, Kattankulathur, Tamil Nadu 603203
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-zinc-500 font-medium">Current Status:</span>
+              <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold font-mono border border-blue-200 shadow-sm">CGPA: 7.9</span>
+            </div>
+          </div>
+
+          <!-- Schooling Card -->
+          <div class="p-6 md:p-8 rounded-2xl bg-white border border-zinc-200 shadow-md relative overflow-hidden group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="absolute top-0 right-0 w-24 h-24 rounded-full bg-blue-500/5 blur-xl"></div>
+            
+            <div class="flex justify-between items-start gap-4 mb-4">
+              <div>
+                <span class="text-xxs font-semibold text-blue-600 uppercase tracking-widest block mb-1">Primary &amp; Secondary School</span>
+                <h3 class="text-lg md:text-xl font-bold text-zinc-950">Vivekananda Matric Higher Secondary School</h3>
+                <p class="text-sm text-zinc-500">Gummidipoondi, Thiruvallur</p>
+              </div>
+              <span class="text-xxs px-2.5 py-1 rounded bg-zinc-100 text-zinc-600 border border-zinc-200 font-mono">2020 - 2022</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-3 rounded-lg bg-zinc-50 border border-zinc-200 flex flex-col justify-center shadow-inner">
+                <span class="text-xxs text-zinc-500 font-semibold font-mono">HSC Grade (2022)</span>
+                <span class="text-base font-bold text-zinc-900 font-mono">78 %</span>
+              </div>
+              <div class="p-3 rounded-lg bg-zinc-50 border border-zinc-200 flex flex-col justify-center shadow-inner">
+                <span class="text-xxs text-zinc-500 font-semibold font-mono">SSLC Grade (2020)</span>
+                <span class="text-base font-bold text-zinc-900 font-mono">92.8 %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Box (Memberships & Info) -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6 reveal" style="transition-delay: 150ms;">
+          <div class="p-6 md:p-8 rounded-2xl bg-white border border-zinc-200 shadow-md space-y-6 flex-grow">
+            <h3 class="text-sm font-semibold uppercase text-zinc-400 tracking-wider">Memberships &amp; Voluntary Roles</h3>
+            
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-xs font-bold font-mono shadow-sm">CSI</div>
+                <div>
+                  <h4 class="text-sm font-bold text-zinc-900">CSI Member</h4>
+                  <p class="text-xs text-zinc-500">Computer Society of India (Campus Chapter)</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-xs font-bold font-mono shadow-sm">CLUB</div>
+                <div>
+                  <h4 class="text-sm font-bold text-zinc-900">Core Member</h4>
+                  <p class="text-xs text-zinc-500">CSI Club @ SRM Campus Chapter</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-xs font-bold font-mono shadow-sm">NSS</div>
+                <div>
+                  <h4 class="text-sm font-bold text-zinc-900">Volunteer</h4>
+                  <p class="text-xs text-zinc-500">National Service Scheme (NSS) Club</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="pt-6 border-t border-zinc-150 space-y-3">
+              <h4 class="text-xs font-semibold uppercase text-zinc-400 tracking-wider">Languages</h4>
+              <div class="flex gap-4 text-xs font-semibold">
+                <div class="flex items-center gap-1.5 text-zinc-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                  English <span class="text-xxs text-zinc-500 font-normal">(Fluent)</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-zinc-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                  Tamil <span class="text-xxs text-zinc-500 font-normal">(Native)</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Hobbies -->
+            <div class="pt-6 border-t border-zinc-150 space-y-3">
+              <h4 class="text-xs font-semibold uppercase text-zinc-400 tracking-wider">Hobbies</h4>
+              <div class="flex flex-wrap gap-2 text-xxs font-medium text-zinc-600">
+                <span class="px-2.5 py-1 rounded bg-zinc-50 border border-zinc-200 shadow-sm">Outdoor Games</span>
+                <span class="px-2.5 py-1 rounded bg-zinc-50 border border-zinc-200 shadow-sm">Gardening</span>
+                <span class="px-2.5 py-1 rounded bg-zinc-50 border border-zinc-200 shadow-sm">Watching Movies</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="relative z-10 py-24 px-6 border-t border-zinc-200/50 bg-zinc-100/30">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4 reveal">
+        <div class="text-sm font-semibold text-blue-600 tracking-wider uppercase">Connection</div>
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-zinc-950 tracking-tight">Get In Touch</h2>
+        <div class="w-12 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mx-auto"></div>
+        <p class="text-zinc-500 text-sm">Feel free to reach out for industrial collaborations, job options, or queries.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
+        
+        <!-- Contact details (Left) -->
+        <div class="lg:col-span-5 space-y-4 reveal">
+          
+          <!-- Email Card -->
+          <div class="p-5 rounded-2xl bg-white border border-zinc-200 shadow-md flex items-center justify-between group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 text-sm shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <span class="text-xxs text-zinc-400 block font-semibold uppercase">Email Address</span>
+                <span class="text-sm font-bold text-zinc-800 font-mono" id="contact-email">Jeevanandam1412@gmail.com</span>
+              </div>
+            </div>
+            <button onclick="copyToClipboard('Jeevanandam1412@gmail.com', this)" class="p-2 rounded-lg bg-zinc-50 border border-zinc-200 hover:border-blue-300 text-zinc-500 hover:text-blue-600 transition" title="Copy to Clipboard">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            </button>
+          </div>
+
+          <!-- Phone Card -->
+          <div class="p-5 rounded-2xl bg-white border border-zinc-200 shadow-md flex items-center justify-between group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 text-sm shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <span class="text-xxs text-zinc-400 block font-semibold uppercase">Phone Number</span>
+                <span class="text-sm font-bold text-zinc-800 font-mono" id="contact-phone">+91 86106 92312</span>
+              </div>
+            </div>
+            <button onclick="copyToClipboard('+918610692312', this)" class="p-2 rounded-lg bg-zinc-50 border border-zinc-200 hover:border-blue-300 text-zinc-500 hover:text-blue-600 transition" title="Copy to Clipboard">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            </button>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="p-5 rounded-2xl bg-white border border-zinc-200 shadow-md flex items-center justify-between group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 text-sm shadow-sm font-bold font-mono">in</div>
+              <div>
+                <span class="text-xxs text-zinc-400 block font-semibold uppercase">LinkedIn Profile</span>
+                <a href="https://linkedin.com/in/jeevanandam-m" target="_blank" class="text-sm font-bold text-zinc-800 hover:text-blue-600 transition underline underline-offset-4 font-mono">linkedin.com/in/jeevanandam-m</a>
+              </div>
+            </div>
+            <a href="https://linkedin.com/in/jeevanandam-m" target="_blank" class="p-2 rounded-lg bg-zinc-50 border border-zinc-200 hover:border-blue-300 text-zinc-500 hover:text-blue-600 transition" title="Visit Profile">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Address Card -->
+          <div class="p-5 rounded-2xl bg-white border border-zinc-200 shadow-md flex items-start gap-4 group hover:border-blue-500/20 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+            <div class="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-500 text-sm mt-1 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <span class="text-xxs text-zinc-400 block font-semibold uppercase mb-0.5">Permanent Address</span>
+              <p class="text-xs text-zinc-500 leading-relaxed font-light font-normal">
+                No. 12/8 Kattukolli St, Melakalani Rakkampalaym (V),<br>
+                Sunnambukulam Post, Gummidipoondi, Thiruvallur - 601201
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact Form (Right) -->
+        <div class="lg:col-span-7 reveal" style="transition-delay: 150ms;">
+          <div class="p-6 md:p-8 rounded-3xl bg-white border border-zinc-200 shadow-md relative overflow-hidden">
+            <div class="absolute -top-32 -right-32 w-64 h-64 rounded-full bg-blue-500/5 blur-[80px]"></div>
+            
+            <h3 class="text-base font-bold text-zinc-950 mb-6">Send a Message</h3>
+            
+            <form id="contact-form" class="space-y-4" onsubmit="handleContactSubmit(event)">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="name" class="text-xxs uppercase tracking-wider text-zinc-400 font-bold">Your Name</label>
+                  <input type="text" id="name" required class="px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 focus:border-blue-400 focus:bg-white text-zinc-900 text-sm focus:outline-none transition">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="email" class="text-xxs uppercase tracking-wider text-zinc-400 font-bold">Email Address</label>
+                  <input type="email" id="email" required class="px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 focus:border-blue-400 focus:bg-white text-zinc-900 text-sm focus:outline-none transition">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="subject" class="text-xxs uppercase tracking-wider text-zinc-400 font-bold">Subject</label>
+                <input type="text" id="subject" required class="px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 focus:border-blue-400 focus:bg-white text-zinc-900 text-sm focus:outline-none transition">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="message" class="text-xxs uppercase tracking-wider text-zinc-400 font-bold">Message Body</label>
+                <textarea id="message" rows="5" required class="px-4 py-3 rounded-xl bg-zinc-50 border border-zinc-200 focus:border-blue-400 focus:bg-white text-zinc-900 text-sm focus:outline-none transition resize-none"></textarea>
+              </div>
+
+              <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition shadow-md hover:shadow-lg hover:shadow-blue-500/10">
+                Send Message
+              </button>
+            </form>
+
+            <!-- Success Overlay Message (Hidden initially) -->
+            <div id="form-success" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 transition-all duration-300">
+              <div class="w-16 h-16 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-2xl mb-4 animate-bounce">✓</div>
+              <h4 class="text-xl font-bold text-zinc-950 mb-2">Message Sent Successfully!</h4>
+              <p class="text-xs text-zinc-500 max-w-sm mb-6">Thank you for reaching out. Jeevanandam will reply shortly.</p>
+              <button onclick="resetContactForm()" class="px-5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white hover:bg-blue-600 transition shadow">
+                Send Another Message
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-12 px-6 border-t border-zinc-200/50 bg-white">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="space-y-1">
+        <div class="text-sm font-bold text-zinc-900">Jeevanandam M</div>
+        <div class="text-xxs text-zinc-500">B.E. Electronics and Instrumentation Engineering</div>
+      </div>
+      
+      <!-- Footer Nav Links -->
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-zinc-500">
+        <a href="#about" class="hover:text-zinc-900 transition">About</a>
+        <a href="#experience" class="hover:text-zinc-900 transition">Experience</a>
+        <a href="#projects" class="hover:text-zinc-900 transition">Projects</a>
+        <a href="#skills" class="hover:text-zinc-900 transition">Skills</a>
+        <a href="#education" class="hover:text-zinc-900 transition">Education</a>
+      </div>
+
+      <div class="text-xxs text-zinc-400">
+        &copy; 2026 Jeevanandam M. Designed with modern layout &amp; Tailwind CSS.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top Button -->
+  <button id="scroll-top-btn" class="fixed bottom-6 right-6 z-40 p-3 rounded-xl bg-white border border-zinc-200 text-zinc-500 hover:text-blue-600 hover:border-blue-300 shadow-md opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <!-- Floating Toast Notification (For clipboard feedback) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-white border border-blue-200 text-blue-600 text-xs font-semibold shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+    <span id="toast-message">Copied to Clipboard!</span>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Typing Animation Setup
+    const words = [
+      "Electronics & Instrumentation Engineer",
+      "Process Control Specialist",
+      "Industrial Automation Architect",
+      "IoT Systems Innovator"
+    ];
+    let wordIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typedTextSpan = document.getElementById("typed-text");
+
+    function type() {
+      const currentWord = words[wordIdx];
+      if (isDeleting) {
+        typedTextSpan.textContent = currentWord.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typedTextSpan.textContent = currentWord.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let typeSpeed = isDeleting ? 25 : 55;
+
+      if (!isDeleting && charIdx === currentWord.length) {
+        typeSpeed = 2200; // Pause at end of word
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        wordIdx = (wordIdx + 1) % words.length;
+        typeSpeed = 400; // Pause before typing next word
+      }
+
+      setTimeout(type, typeSpeed);
+    }
+    document.addEventListener("DOMContentLoaded", () => setTimeout(type, 500));
+
+    // Shrinking Sticky Header and Scroll-To-Top Button
+    const header = document.getElementById('main-header');
+    const headerContainer = document.getElementById('header-container');
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    const scrollProgress = document.getElementById('scroll-progress');
+    
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      
+      // 1. Scroll Progress Bar
+      const progressPercent = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progressPercent}%`;
+
+      // 2. Sticky Header Shrink
+      if (scrollY > 50) {
+        header.classList.add('bg-white/85', 'shadow-md');
+        header.classList.remove('bg-white/70');
+        headerContainer.classList.add('h-16');
+        headerContainer.classList.remove('h-20');
+      } else {
+        header.classList.remove('bg-white/85', 'shadow-md');
+        header.classList.add('bg-white/70');
+        headerContainer.classList.remove('h-16');
+        headerContainer.classList.add('h-20');
+      }
+
+      // 3. Scroll to top visibility
+      if (scrollY > 500) {
+        scrollTopBtn.classList.add('opacity-100', 'translate-y-0');
+        scrollTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      } else {
+        scrollTopBtn.classList.remove('opacity-100', 'translate-y-0');
+        scrollTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }
+    });
+
+    // Smooth Scroll To Top Execution
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('menu-icon-hamburger');
+    const closeIcon = document.getElementById('menu-icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenu.classList.toggle('hidden');
+      if (!isExpanded) {
+        hamburgerIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    });
+
+    // Close mobile menu when clicking nav link
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Intersection Observer for highlighting current active nav link
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -60% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href').substring(1);
+            if (href === id) {
+              link.classList.add('nav-link-active');
+            } else {
+              link.classList.remove('nav-link-active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+
+    // Scroll Reveal Intersection Observer Setup
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+          // Once animated, keep visible, no need to trigger again
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.05,
+      rootMargin: '0px 0px -40px 0px'
+    });
+    
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Interactive Skills Category Filter
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const skillTags = document.querySelectorAll('.skill-tag');
+
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle Active Button Styling
+        categoryButtons.forEach(b => {
+          b.classList.remove('active', 'border-blue-200', 'bg-blue-50', 'text-blue-700');
+          b.classList.add('border-zinc-250', 'bg-white', 'text-zinc-600');
+        });
+        btn.classList.add('active', 'border-blue-200', 'bg-blue-50', 'text-blue-700');
+        btn.classList.remove('border-zinc-250', 'bg-white', 'text-zinc-600');
+
+        const cat = btn.getAttribute('data-category');
+
+        // Filter tags visually
+        skillTags.forEach(tag => {
+          const tagCat = tag.getAttribute('data-cat');
+          if (cat === 'all' || tagCat === cat) {
+            tag.classList.remove('opacity-25', 'scale-95');
+            tag.classList.add('border-blue-300', 'text-blue-600', 'bg-blue-50/50');
+          } else {
+            tag.classList.add('opacity-25', 'scale-95');
+            tag.classList.remove('border-blue-300', 'text-blue-600', 'bg-blue-50/50');
+          }
+        });
+      });
+    });
+
+    // Copy to Clipboard Utility
+    function copyToClipboard(text, buttonElement) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Copied to Clipboard: ${text}`);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    // Custom Toast Notification System
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    let toastTimeout;
+
+    function showToast(message) {
+      clearTimeout(toastTimeout);
+      toastMsg.innerText = message;
+      toast.classList.add('opacity-100', 'translate-y-0');
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2500);
+    }
+
+    // Contact Form mock submission handler
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById('submit-btn');
+      const originalText = submitBtn.innerText;
+      
+      // Simulate sending animation
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-3 h-4 w-4 text-white inline-block" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg> Sending...`;
+
+      setTimeout(() => {
+        // Show success panel
+        document.getElementById('form-success').classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.innerText = originalText;
+      }, 1200);
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('form-success').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
